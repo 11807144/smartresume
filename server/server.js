@@ -3,6 +3,7 @@ import express from 'express';
 import mongoose from 'mongoose';
 import cors from 'cors';
 import authRoutes from './routes/auth.js';
+import resumeRoutes from './routes/resume.js';
 
 const app = express();
 app.use(cors({ origin: 'http://localhost:5173' }));
@@ -10,6 +11,7 @@ app.use(express.json());
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 app.use('/api/auth', authRoutes);
+app.use('/api/resumes', resumeRoutes);
 
 const port = process.env.PORT || 5000;
 mongoose.connect(process.env.MONGO_URI)
