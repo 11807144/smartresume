@@ -38,7 +38,7 @@ export default function Dashboard() {
   };
 
   return (
-    <div style={{ maxWidth: 760, margin: '60px auto' }}>
+    <div style={{ maxWidth: 860, margin: '60px auto' }}>
       <h2>Welcome{user ? `, ${user.name}` : ''}</h2>
       <button onClick={() => navigate('/builder')}>+ New resume</button>{' '}
       <button onClick={logout}>Log out</button>
@@ -58,6 +58,7 @@ export default function Dashboard() {
           <li key={r._id} style={{ margin: '8px 0' }}>
             <b>{r.title || 'Untitled'}</b> ({new Date(r.updatedAt).toLocaleDateString()}){' '}
             <Link to={`/builder/${r._id}`}>Edit</Link>{' '}
+            <Link to={`/analyze/${r._id}`}>AI suggestions</Link>{' '}
             <button onClick={() => download(r._id)}>Download PDF</button>{' '}
             <button onClick={() => remove(r._id)}>Delete</button>
           </li>
