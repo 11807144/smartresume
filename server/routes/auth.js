@@ -1,7 +1,10 @@
-import { Router } from 'express';
+﻿import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
+import Resume from '../models/Resume.js';
+import Analysis from '../models/Analysis.js';
+import Match from '../models/Match.js';
 import auth from '../middleware/auth.js';
 
 const router = Router();
@@ -28,6 +31,17 @@ router.post('/login', async (req, res) => {
 router.get('/me', auth, async (req, res) => {
   const user = await User.findById(req.userId).select('name email language');
   res.json(user);
+});
+
+// delete the account and ALL the user's data
+router.delete('/me', auth, async (req, res) => {
+  await Promise.all([
+    Resume.deleteMany({ userId: req.userId }),
+    Analysis.deleteMany({ userId: req.userId }),
+    Match.deleteMany({ userId: req.userId })
+  ]);
+  await User.findByIdAndDelete(req.userId);
+  res.json({ ok: true });
 });
 
 export default router;
