@@ -19,8 +19,6 @@ export default function Dashboard() {
       .catch(() => { localStorage.removeItem('token'); navigate('/login'); });
   }, [navigate]);
 
-  const logout = () => { localStorage.removeItem('token'); navigate('/login'); };
-
   const remove = async (id) => {
     if (!window.confirm(t('dashboard.confirmDelete'))) return;
     await api.delete(`/resumes/${id}`);
@@ -41,35 +39,43 @@ export default function Dashboard() {
   };
 
   return (
-    <div style={{ maxWidth: 960, margin: '40px auto', padding: '0 16px' }}>
-      <h2>{t('dashboard.welcome')}{user ? ` ${user.name}` : ''}</h2>
-      <button onClick={() => navigate('/builder')}>{t('dashboard.newResume')}</button>{' '}
-      <button onClick={logout}>{t('common.logout')}</button>{' '}
-      <Link to="/settings">{t('dashboard.settings')}</Link>{' '}
-      <Link to="/privacy">{t('dashboard.privacy')}</Link>
+    <div className="page">
+      <div className="row between">
+        <h2>{t('dashboard.welcome')}{user ? ` ${user.name}` : ''}</h2>
+        <button className="primary" onClick={() => navigate('/builder')}>{t('dashboard.newResume')}</button>
+      </div>
 
-      <h3>{t('dashboard.yourResumes')}</h3>
-      <p>
-        {t('dashboard.pdfTemplate')}:{' '}
+      <div className="row" style={{ margin: '4px 0 16px' }}>
+        <span className="muted">{t('dashboard.pdfTemplate')}:</span>
         <select value={template} onChange={(e) => setTemplate(e.target.value)}>
           <option value="classic">{t('dashboard.classic')}</option>
           <option value="modern">{t('dashboard.modern')}</option>
         </select>
-      </p>
-      {msg && <p style={{ color: 'red' }}>{msg}</p>}
-      {resumes.length === 0 && <p>{t('dashboard.noResumes')}</p>}
-      <ul>
+      </div>
+
+      {msg && <p className="error">{msg}</p>}
+      {resumes.length === 0 && <div className="card"><p style={{ margin: 0 }}>{t('dashboard.noResumes')}</p></div>}
+
+      <div className="grid">
         {resumes.map((r) => (
-          <li key={r._id} style={{ margin: '10px 0' }}>
-            <b>{r.title || t('dashboard.untitled')}</b> ({new Date(r.updatedAt).toLocaleDateString(locale)}){' '}
-            <Link to={`/builder/${r._id}`}>{t('dashboard.edit')}</Link>{' '}
-            <Link to={`/analyze/${r._id}`}>{t('dashboard.ai')}</Link>{' '}
-            <Link to={`/match/${r._id}`}>{t('dashboard.match')}</Link>{' '}
-            <button onClick={() => download(r._id)}>{t('dashboard.download')}</button>{' '}
-            <button onClick={() => remove(r._id)}>{t('dashboard.delete')}</button>
-          </li>
+          <div className="card" key={r._id}>
+            <h3 style={{ margin: 0 }}>{r.title || t('dashboard.untitled')}</h3>
+            <div className="muted">
+              {r.personal?.fullName ? `${r.personal.fullName} • ` : ''}
+              {new Date(r.updatedAt).toLocaleDateString(locale)}
+            </div>
+            <div className="actions">
+              <Link to={`/builder/${r._id}`}>{t('dashboard.edit')}</Link>
+              <Link to={`/analyze/${r._id}`}>{t('dashboard.ai')}</Link>
+              <Link to={`/match/${r._id}`}>{t('dashboard.match')}</Link>
+            </div>
+            <div className="actions" style={{ marginTop: 8 }}>
+              <button className="primary" onClick={() => download(r._id)}>{t('dashboard.download')}</button>
+              <button className="danger" onClick={() => remove(r._id)}>{t('dashboard.delete')}</button>
+            </div>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   );
 }

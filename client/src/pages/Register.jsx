@@ -23,20 +23,19 @@ export default function Register() {
   };
 
   return (
-    <div style={{ maxWidth: 360, margin: '60px auto' }}>
+    <div className="auth card">
       <h2>{t('auth.createAccount')}</h2>
       <form onSubmit={submit}>
-        <input placeholder={t('auth.name')} value={form.name}
-          onChange={(e) => setForm({ ...form, name: e.target.value })} /><br />
-        <input type="email" placeholder={t('auth.email')} value={form.email}
-          onChange={(e) => setForm({ ...form, email: e.target.value })} /><br />
-        <input type="password" placeholder={t('auth.passwordHint')} value={form.password}
-          onChange={(e) => setForm({ ...form, password: e.target.value })} /><br />
-        <button type="submit">{t('auth.register')}</button>
+        <input placeholder={t('auth.name')} aria-label={t('auth.name')} value={form.name}
+          onChange={(e) => setForm({ ...form, name: e.target.value })} />
+        <input type="email" placeholder={t('auth.email')} aria-label={t('auth.email')} value={form.email}
+          onChange={(e) => setForm({ ...form, email: e.target.value })} />
+        <input type="password" placeholder={t('auth.passwordHint')} aria-label={t('auth.passwordHint')} value={form.password}
+          onChange={(e) => setForm({ ...form, password: e.target.value })} />
+        <button type="submit" className="primary">{t('auth.register')}</button>
       </form>
-      {error && <p style={{ color: 'red' }}>{error}</p>}
-      <p>{t('auth.haveAccount')} <Link to="/login">{t('auth.logIn')}</Link></p>
-      <p><Link to="/privacy">{t('dashboard.privacy')}</Link></p>
+      {error && <p className="error">{error}</p>}
+      <p className="muted">{t('auth.haveAccount')} <Link to="/login">{t('auth.logIn')}</Link></p>
     </div>
   );
 }

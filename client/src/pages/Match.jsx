@@ -47,7 +47,7 @@ export default function Match() {
         placeholder={t('match.placeholder')} aria-label={t('match.paste')}
         onChange={(e) => setJobText(e.target.value)} />
       <br />
-      <button onClick={check} disabled={busy}>{busy ? t('match.checking') : t('match.check')}</button>
+      <button className="primary" onClick={check} disabled={busy}>{busy ? t('match.checking') : t('match.check')}</button>
       {msg && <p style={{ color: 'red' }}>{msg}</p>}
 
       {result && (
@@ -89,3 +89,4 @@ export default function Match() {
     </div>
   );
 }
+

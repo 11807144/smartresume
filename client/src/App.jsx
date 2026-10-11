@@ -7,7 +7,7 @@ import Analyze from './pages/Analyze';
 import Match from './pages/Match';
 import Settings from './pages/Settings';
 import Privacy from './pages/Privacy';
-import LangSwitch from './components/LangSwitch';
+import Navbar from './components/Navbar';
 
 const Protected = ({ children }) =>
   localStorage.getItem('token') ? children : <Navigate to="/login" />;
@@ -15,7 +15,7 @@ const Protected = ({ children }) =>
 export default function App() {
   return (
     <BrowserRouter>
-      <LangSwitch />
+      <Navbar />
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />

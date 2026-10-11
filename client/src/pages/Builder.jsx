@@ -151,8 +151,8 @@ export default function Builder() {
           <p style={{ color: 'green' }}>{msg}</p>
           <button onClick={() => setStep((s) => Math.max(s - 1, 0))} disabled={step === 0}>{t('builder.back')}</button>{' '}
           {step < steps.length - 1
-            ? <button onClick={() => go(false)}>{t('builder.saveNext')}</button>
-            : <button onClick={() => go(true)}>{t('builder.saveFinish')}</button>}{' '}
+            ? <button className="primary" onClick={() => go(false)}>{t('builder.saveNext')}</button>
+            : <button className="primary" onClick={() => go(true)}>{t('builder.saveFinish')}</button>}{' '}
           <button onClick={() => navigate('/')}>{t('builder.cancel')}</button>
         </div>
 
@@ -163,3 +163,4 @@ export default function Builder() {
     </div>
   );
 }
+

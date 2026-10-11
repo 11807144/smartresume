@@ -23,18 +23,17 @@ export default function Login() {
   };
 
   return (
-    <div style={{ maxWidth: 360, margin: '60px auto' }}>
+    <div className="auth card">
       <h2>{t('auth.logIn')}</h2>
       <form onSubmit={submit}>
-        <input type="email" placeholder={t('auth.email')} value={form.email}
-          onChange={(e) => setForm({ ...form, email: e.target.value })} /><br />
-        <input type="password" placeholder={t('auth.password')} value={form.password}
-          onChange={(e) => setForm({ ...form, password: e.target.value })} /><br />
-        <button type="submit">{t('auth.logIn')}</button>
+        <input type="email" placeholder={t('auth.email')} aria-label={t('auth.email')} value={form.email}
+          onChange={(e) => setForm({ ...form, email: e.target.value })} />
+        <input type="password" placeholder={t('auth.password')} aria-label={t('auth.password')} value={form.password}
+          onChange={(e) => setForm({ ...form, password: e.target.value })} />
+        <button type="submit" className="primary">{t('auth.logIn')}</button>
       </form>
-      {error && <p style={{ color: 'red' }}>{error}</p>}
-      <p>{t('auth.noAccount')} <Link to="/register">{t('auth.register')}</Link></p>
-      <p><Link to="/privacy">{t('dashboard.privacy')}</Link></p>
+      {error && <p className="error">{error}</p>}
+      <p className="muted">{t('auth.noAccount')} <Link to="/register">{t('auth.register')}</Link></p>
     </div>
   );
 }

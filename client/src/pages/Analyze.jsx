@@ -113,7 +113,7 @@ export default function Analyze() {
           )}
           {s.state === 'new' && (
             <div>
-              <button onClick={() => accept(i)}>{t('analyze.accept')}</button>{' '}
+              <button className="primary" onClick={() => accept(i)}>{t('analyze.accept')}</button>{' '}
               <button onClick={() => patch(i, { editing: !s.editing })}>
                 {s.editing ? t('analyze.done') : t('analyze.edit')}
               </button>{' '}
@@ -127,3 +127,4 @@ export default function Analyze() {
     </div>
   );
 }
+
