@@ -95,7 +95,7 @@ export default function Analyze() {
       <button onClick={() => navigate(`/builder/${id}`)}>{t('analyze.editResume')}</button>
       <p style={{ color: '#555' }}>{t('analyze.hint')}</p>
 
-      {status === 'loading' && <p>{t('analyze.loading')}</p>}
+      {status === 'loading' && <p><span className="spinner" />{t('analyze.loading')}</p>}
       {msg && <p style={{ color: status === 'error' ? 'red' : 'green' }}>{msg}</p>}
       {status === 'done' && items.length === 0 && <p>{t('analyze.none')}</p>}
 
@@ -127,4 +127,5 @@ export default function Analyze() {
     </div>
   );
 }
+
 

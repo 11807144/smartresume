@@ -54,7 +54,7 @@ export default function Dashboard() {
       </div>
 
       {msg && <p className="error">{msg}</p>}
-      {resumes.length === 0 && <div className="card"><p style={{ margin: 0 }}>{t('dashboard.noResumes')}</p></div>}
+      {resumes.length === 0 && <div className="card empty">{t('dashboard.noResumes')}</div>}
 
       <div className="grid">
         {resumes.map((r) => (
@@ -79,3 +79,4 @@ export default function Dashboard() {
     </div>
   );
 }
+
