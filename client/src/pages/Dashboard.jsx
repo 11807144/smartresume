@@ -10,7 +10,8 @@ export default function Dashboard() {
   const [template, setTemplate] = useState('classic');
   const [msg, setMsg] = useState('');
   const navigate = useNavigate();
-  const locale = i18n.language === 'ar' ? 'ar' : 'en-GB';
+  const ar = i18n.language === 'ar';
+  const locale = ar ? 'ar' : 'en-GB';
 
   useEffect(() => {
     api.get('/auth/me')
@@ -38,38 +39,52 @@ export default function Dashboard() {
     } catch { setMsg(t('dashboard.pdfError')); }
   };
 
+  const n = resumes.length;
+  const count = ar ? `${n} سيرة ذاتية` : `${n} ${n === 1 ? 'resume' : 'resumes'}`;
+
   return (
     <div className="page">
-      <div className="row between">
-        <h2>{t('dashboard.welcome')}{user ? ` ${user.name}` : ''}</h2>
+      <div className="hero">
+        <div>
+          <h2>{t('dashboard.welcome')}{user ? ` ${user.name}` : ''}</h2>
+          <p><span className="stat">{count}</span> {ar ? 'في حسابك' : 'in your account'}</p>
+        </div>
         <button className="primary" onClick={() => navigate('/builder')}>{t('dashboard.newResume')}</button>
       </div>
 
-      <div className="row" style={{ margin: '4px 0 16px' }}>
-        <span className="muted">{t('dashboard.pdfTemplate')}:</span>
-        <select value={template} onChange={(e) => setTemplate(e.target.value)}>
-          <option value="classic">{t('dashboard.classic')}</option>
-          <option value="modern">{t('dashboard.modern')}</option>
-        </select>
+      <div className="row between" style={{ marginBottom: 16 }}>
+        <h3 style={{ margin: 0 }}>{t('dashboard.yourResumes')}</h3>
+        <div className="row">
+          <span className="muted">{t('dashboard.pdfTemplate')}:</span>
+          <select value={template} onChange={(e) => setTemplate(e.target.value)}>
+            <option value="classic">{t('dashboard.classic')}</option>
+            <option value="modern">{t('dashboard.modern')}</option>
+          </select>
+        </div>
       </div>
 
       {msg && <p className="error">{msg}</p>}
-      {resumes.length === 0 && <div className="card empty">{t('dashboard.noResumes')}</div>}
+      {n === 0 && <div className="card empty">{t('dashboard.noResumes')}</div>}
 
       <div className="grid">
         {resumes.map((r) => (
           <div className="card" key={r._id}>
-            <h3 style={{ margin: 0 }}>{r.title || t('dashboard.untitled')}</h3>
-            <div className="muted">
-              {r.personal?.fullName ? `${r.personal.fullName} • ` : ''}
-              {new Date(r.updatedAt).toLocaleDateString(locale)}
+            <div className="row" style={{ flexWrap: 'nowrap' }}>
+              <div className="avatar">{(r.title || r.personal?.fullName || 'R').trim()[0]?.toUpperCase()}</div>
+              <div style={{ minWidth: 0 }}>
+                <h3 style={{ margin: 0 }}>{r.title || t('dashboard.untitled')}</h3>
+                <div className="muted">
+                  {r.personal?.fullName ? `${r.personal.fullName} \u2022 ` : ''}
+                  {new Date(r.updatedAt).toLocaleDateString(locale)}
+                </div>
+              </div>
             </div>
             <div className="actions">
               <Link to={`/builder/${r._id}`}>{t('dashboard.edit')}</Link>
               <Link to={`/analyze/${r._id}`}>{t('dashboard.ai')}</Link>
               <Link to={`/match/${r._id}`}>{t('dashboard.match')}</Link>
             </div>
-            <div className="actions" style={{ marginTop: 8 }}>
+            <div className="actions" style={{ marginTop: 10 }}>
               <button className="primary" onClick={() => download(r._id)}>{t('dashboard.download')}</button>
               <button className="danger" onClick={() => remove(r._id)}>{t('dashboard.delete')}</button>
             </div>
@@ -79,4 +94,3 @@ export default function Dashboard() {
     </div>
   );
 }
-

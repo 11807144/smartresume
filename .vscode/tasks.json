@@ -1,0 +1,36 @@
+﻿{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "SmartResume server",
+      "type": "shell",
+      "command": "node server.js",
+      "options": { "cwd": "${workspaceFolder}/server" },
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "group": "smartresume", "reveal": "silent" },
+      "problemMatcher": []
+    },
+    {
+      "label": "SmartResume client",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/client" },
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "group": "smartresume", "reveal": "silent" },
+      "problemMatcher": []
+    },
+    {
+      "label": "SmartResume open browser",
+      "type": "shell",
+      "command": "Start-Sleep -Seconds 5; Start-Process 'http://localhost:5173'",
+      "presentation": { "reveal": "never", "close": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Start SmartResume",
+      "dependsOn": ["SmartResume server", "SmartResume client", "SmartResume open browser"],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    }
+  ]
+}
