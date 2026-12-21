@@ -129,3 +129,52 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-
 .spinner { width: 22px; height: 22px; border: 3px solid var(--line); border-top-color: var(--gold); border-radius: 50%;
   animation: spin .8s linear infinite; display: inline-block; vertical-align: middle; margin-inline-end: 8px; }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  body {
+    background: #fff !important;
+    color: #111 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print,
+  .nav,
+  nav,
+  header,
+  .stepper,
+  .actions,
+  .card.form {
+    display: none !important;
+  }
+
+  .page,
+  .page.wide,
+  .layout,
+  .preview-wrap {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .preview-wrap > div:first-child {
+    display: none !important;
+  }
+
+  .printable-resume {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    min-height: auto !important;
+  }
+}
